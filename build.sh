@@ -359,13 +359,13 @@ BUILD_ID=$(basename "$ROM_ZIP" .zip)
 ROM_SIZE=$(du -h "$ROM_ZIP" | awk '{print $1}')
 
 tg_edit "$STATUS_MSG_ID" "┌───────────────────┐
-✧ *Buildbot finished its job* ✧
+     🎉 Buildbot finished its job
 └───────────────────┘
 🆔 \`${BUILD_ID}\`
-📦 Size: *${ROM_SIZE}*
+🧩 Build size: *${ROM_SIZE}*
 ⏳ Compilation took *${BUILD_TIME}*
 
-📥 Uploading artifacts..."
+📤 Uploading artifacts..."
 
 echo ">>>> [STEP] Uploading Artifacts"
 
@@ -438,12 +438,12 @@ fi
 tg_upload "$FINAL_MESSAGE"
 
 tg_edit "$STATUS_MSG_ID" "┌───────────────────┐
-✧ *Buildbot finished its job* ✧
+     🎉 Buildbot finished its job
 └───────────────────┘
 🆔 \`${BUILD_ID}\`
-📦 Size: *${ROM_SIZE}*
-⏳ Compilation took ${BUILD_TIME}
+🧩 Build size: *${ROM_SIZE}*
+⏳ Compilation took *${BUILD_TIME}*
 
-🥀 Artifacts uploaded"
+✅ Artifacts uploaded"
 
 exit 0
