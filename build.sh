@@ -237,17 +237,14 @@ pixeldrain_upload() {
 gofile_upload() {
     local FILE="$1"
 
-    mapfile -t SERVERS < <(curl -s https://api.gofile.io/servers | jq -r '.data.servers[].name')
+    RESP=$(curl -s -F "file=@${FILE}" "https://upload.gofile.io/uploadfile")
 
-    for S in $(printf "%s\n" "${SERVERS[@]}" | shuf); do
-        RESP=$(curl -s -F "file=@${FILE}" "https://${S}.gofile.io/uploadFile")
-        LINK=$(echo "$RESP" | jq -r '.data.downloadPage // empty')
+    LINK=$(echo "$RESP" | jq -r '.data.downloadPage // empty')
 
-        if [ -n "$LINK" ]; then
-            echo "$LINK"
-            return
-        fi
-    done
+    if [ -n "$LINK" ]; then
+        echo "$LINK"
+        return 0
+    fi
 
     return 1
 }
