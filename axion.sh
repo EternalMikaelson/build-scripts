@@ -304,7 +304,7 @@ fi
 
 echo ">>>> [STEP] BCR"
 wget -O vendor/addons/prebuilt/product/priv-app/BCR/bcr.apk \
-https://github.com/JustMysticFalls/vendor_bcr/raw/refs/heads/main/prebuilts/product/priv-app/bcr/bcr.apk
+https://github.com/oplus-avalon/vendor_bcr/raw/refs/heads/main/prebuilts/product/priv-app/bcr/bcr.apk
 
 echo ">>>> [STEP] Cherry-pick"
 cd build/soong
