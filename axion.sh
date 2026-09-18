@@ -306,11 +306,12 @@ echo ">>>> [STEP] BCR"
 wget -O vendor/addons/prebuilt/product/priv-app/BCR/bcr.apk \
 https://github.com/oplus-avalon/vendor_bcr/raw/refs/heads/main/prebuilts/product/priv-app/bcr/bcr.apk
 
-echo ">>>> [STEP] Cherry-pick"
+echo ">>>> [STEP] Fetch Soong"
 cd build/soong
-git fetch https://github.com/niklaus-labs/android_build_soong.git lineage-23.2
-git cherry-pick 1c1e1b3113e564f48773265a5d131ed77f57f2f5 21aa0ddaec8ec497758ab8bd348fffbc64b24e3f 42c05e52586351f05d1c6efc64610ab72384b868
-cd ../../
+git remote add custom https://github.com/niklaus-labs/android_build_soong.git
+git fetch custom lineage-23.2
+git reset --hard custom/lineage-23.2
+cd ../..
 
 echo ">>>> [STEP] Setup Build"
 . build/envsetup.sh
