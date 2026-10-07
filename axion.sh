@@ -283,7 +283,7 @@ rm -rf \
 echo ">>>> [STEP] Repo Init"
 repo init -u https://github.com/AxionAOSP/android.git -b lineage-23.2 --git-lfs --depth=1
 echo ">>>> [STEP] Local Manifests"
-git clone -b ax-au "https://x-access-token:${GITHUB}@github.com/oplus-avalon/manifest.git" .repo/local_manifests
+git clone -b axion "https://x-access-token:${GITHUB}@github.com/oplus-avalon/manifest.git" .repo/local_manifests
 echo ">>>> [STEP] Repo Sync"
 SYNC_START=$(date +%s)
 
@@ -315,7 +315,7 @@ cd ../..
 
 echo ">>>> [STEP] Setup Build"
 . build/envsetup.sh
-axion audi ${BUILD_TYPE} ${BUILD_FLAVOUR}
+axion ${DEVICE} ${BUILD_TYPE} ${BUILD_FLAVOUR}
 export BUILD_USERNAME=mysticfalls
 export BUILD_HOSTNAME=klaus
 mka installclean
